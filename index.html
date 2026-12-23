@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#eaf4f1">
+  <meta name="color-scheme" content="light">
   <meta name="description" content="Equilíbrio Mental: ferramenta educativa e gratuita de apoio ao autocuidado emocional.">
   <title>Equilíbrio Mental</title>
   <link rel="stylesheet" href="style.css">
@@ -12,16 +13,18 @@
   <script defer src="script.js"></script>
 </head>
 <body>
+<a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
 <header class="topbar">
   <a class="brand" href="#inicio"><span class="brand-icon">✿</span><span>Equilíbrio Mental<small>Um cuidado por vez</small></span></a>
   <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
   <nav id="mainNav">
     <a href="#humor">Meu humor</a><a href="#metas">Metas</a><a href="#relaxamento">Relaxamento</a>
-    <a href="#conteudos">Conteúdos</a><a href="#apoio">Apoio</a><a href="#feedback">Feedback</a>
+    <a href="#diario">Diário</a><a href="#conteudos">Conteúdos</a><a href="#apoio">Apoio</a><a href="#feedback">Feedback</a>
   </nav>
 </header>
 
 <main id="inicio">
+  <div id="conteudo-principal" class="sr-only" tabindex="-1">Conteúdo principal do Equilíbrio Mental</div>
   <section class="hero">
     <div class="hero-copy">
       <span class="eyebrow">Seu espaço de acolhimento</span>
@@ -34,7 +37,8 @@
 
   <section class="section" id="humor">
     <div class="section-title"><div><span class="eyebrow">Autoconhecimento</span><h2>Como está seu dia?</h2><p>Reconhecer o que sentimos é um primeiro passo.</p></div></div>
-    <div class="two-col">
+    <div class="two-col mood-layout">
+      <div class="mood-left-stack">
       <article class="card">
         <h3>Registro de humor</h3><p class="muted">Escolha a emoção que melhor representa seu momento.</p>
         <div class="moods" id="moodChoices">
@@ -48,51 +52,120 @@
         <button class="btn" id="saveMood">Salvar no meu dispositivo</button>
         <p class="tiny">Seus registros emocionais ficam somente neste navegador. Não são enviados ao banco de dados.</p>
       </article>
+      <article class="card grounding-card mood-grounding-card" aria-labelledby="groundingTitle">
+        <div class="grounding-copy">
+          <span class="eyebrow">Atenção ao presente</span>
+          <h3 id="groundingTitle">Pausa dos sentidos</h3>
+          <p class="muted">Uma atividade opcional para observar o ambiente ao seu redor, sem pressa.</p>
+          <div class="grounding-step" id="groundingStep" aria-live="polite">
+            <strong>Vamos começar?</strong>
+            <p>Encontre uma posição confortável e observe o espaço à sua volta.</p>
+          </div>
+          <div class="grounding-actions"><button class="btn" id="groundingNext" type="button">Começar atividade</button><button class="btn btn-light" id="groundingReset" type="button" hidden>Recomeçar</button></div>
+        </div>
+        <div class="grounding-symbol" aria-hidden="true">🍃</div>
+      </article>
+      </div>
       <article class="card">
         <div class="card-head"><div><h3>Meu histórico</h3><p class="muted">Registros recentes neste dispositivo.</p></div><button class="btn btn-light btn-small" id="clearMoods">Apagar</button></div>
         <div id="moodHistory" class="history"><p class="muted">Nenhum registro por enquanto.</p></div>
-        <div class="calendar-wrap"><h4>Calendário de registros</h4><div id="calendar" class="calendar"></div></div>
+        <div class="calendar-wrap">
+          <div class="calendar-heading"><h4>Calendário de registros</h4><div class="calendar-nav"><button type="button" class="calendar-arrow" id="prevMonth" aria-label="Mês anterior">‹</button><strong id="calendarMonth"></strong><button type="button" class="calendar-arrow" id="nextMonth" aria-label="Próximo mês">›</button></div></div>
+          <div id="calendar" class="calendar"></div>
+          <div id="selectedDayEntries" class="selected-day-entries" aria-live="polite"><p class="muted">Selecione um dia para consultar os registros.</p></div>
+        </div>
       </article>
     </div>
     <div class="quote-banner"><span>“</span><div><strong id="quoteText">Você não precisa resolver tudo hoje. Um pequeno passo já é um começo.</strong><small>Uma mensagem para acompanhar seu dia</small></div><button class="btn btn-light" id="newQuote">Outra mensagem ↻</button></div>
+    <article class="card evolution-card" aria-labelledby="evolutionTitle">
+      <div class="card-head evolution-head"><div><span class="eyebrow">Acompanhamento pessoal</span><h3 id="evolutionTitle">Minha evolução de registros</h3><p class="muted">Visualize quantas vezes você registrou seu humor. Os dados ficam somente neste dispositivo.</p></div>
+        <label class="range-label" for="chartRange">Período<select id="chartRange"><option value="7">Últimos 7 dias</option><option value="30">Últimos 30 dias</option><option value="all">Todos os registros</option></select></label>
+      </div>
+      <div class="stats-row" id="moodStats" aria-live="polite"></div>
+      <div id="moodChart" class="mood-chart" role="img" aria-label="Quantidade de registros de humor por dia"></div>
+      <p class="tiny">Este painel apenas organiza seus registros pessoais. Não avalia, diagnostica ou interpreta sua saúde mental.</p>
+    </article>
   </section>
 
   <section class="section" id="metas">
     <div class="section-title"><div><span class="eyebrow">Pequenos passos</span><h2>Minhas metas de autocuidado</h2><p>Escolha atividades possíveis para hoje. Não é uma competição.</p></div></div>
     <div class="two-col">
       <article class="card">
-        <h3>Lista de hoje</h3><div id="goalList" class="goal-list"></div>
+        <div class="card-head"><h3>Lista de hoje</h3><span class="progress-count" id="goalProgressText">0 de 0 concluídas</span></div>
+        <div class="progress-track" role="progressbar" aria-label="Progresso das metas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="goalProgress"><span id="goalProgressBar"></span></div>
+        <div id="goalList" class="goal-list"></div>
         <div class="add-goal"><label class="sr-only" for="newGoal">Nova meta</label><input id="newGoal" maxlength="80" placeholder="Adicionar uma meta pessoal..."><button class="btn" id="addGoal">Adicionar</button></div>
         <p class="tiny">As metas ficam salvas apenas neste navegador.</p>
       </article>
-      <article class="card encouragement"><div class="big-emoji">🌿</div><h3>Um lembrete gentil</h3><p>Não é necessário cumprir tudo. Escolha uma pequena ação que faça sentido para você hoje. Descansar também pode ser autocuidado.</p></article>
+      <aside class="card daily-care-panel" aria-labelledby="dailyCareTitle">
+        <div class="daily-care-heading"><span class="daily-care-kicker">Seu espaço de cuidado</span><span class="daily-care-leaf" aria-hidden="true">🌿</span></div>
+        <h3 id="dailyCareTitle">Um cuidado de cada vez</h3>
+        <p class="daily-care-intro">Pequenas atitudes podem tornar o dia mais leve. Escolha o que fizer sentido para você.</p>
+        <div class="care-feature">
+          <span class="care-icon" aria-hidden="true">☀️</span>
+          <div><strong>Dica para hoje</strong><p>Faça uma pausa breve entre as tarefas. Alongue os ombros, beba água ou simplesmente respire com tranquilidade.</p></div>
+        </div>
+        <div class="care-feature challenge-feature">
+          <span class="care-icon" aria-hidden="true">🌱</span>
+          <div><strong>Um pequeno desafio</strong><p>Reserve dois minutos para uma atividade que costuma deixar você mais tranquilo.</p><a class="care-link" href="#relaxamento">Experimentar uma pausa <span aria-hidden="true">→</span></a></div>
+        </div>
+        <div class="care-progress">
+          <div class="care-progress-head"><strong>Seu progresso de hoje</strong><span id="dailyGoalProgressText">0 de 0</span></div>
+          <div class="care-progress-track" aria-hidden="true"><span id="dailyGoalProgressBar"></span></div>
+          <small>Conclua as metas no seu ritmo. Cada passo conta.</small>
+        </div>
+        <div class="care-support-note"><span aria-hidden="true">💚</span><p><strong>Lembre-se:</strong> você não precisa fazer tudo hoje. Descansar, pedir ajuda e respeitar seus limites também são formas de autocuidado.</p><a class="care-link" href="#apoio">Conhecer opções de apoio <span aria-hidden="true">→</span></a></div>
+      </aside>
     </div>
   </section>
 
   <section class="section" id="relaxamento">
     <div class="section-title"><div><span class="eyebrow">Pausa consciente</span><h2>Um momento para respirar</h2><p>Exercício opcional e suave. Não force a respiração; pare se sentir desconforto.</p></div></div>
     <div class="breath-card">
-      <div><h3>Respiração tranquila</h3><p>Inspire suavemente enquanto o círculo cresce e expire enquanto ele diminui.</p><button class="btn" id="breathToggle">Iniciar exercício</button></div>
-      <div class="breath-circle" id="breathCircle">Pronto?</div>
+      <div><h3>Respiração tranquila</h3><p>Inspire suavemente enquanto o círculo cresce e expire enquanto ele diminui. Faça no seu ritmo, sem prender ou forçar o ar.</p>
+        <div class="breath-controls"><label for="breathDuration">Duração da prática<select id="breathDuration"><option value="1">1 minuto</option><option value="2" selected>2 minutos</option><option value="3">3 minutos</option><option value="5">5 minutos</option></select></label>
+        <button class="btn" id="breathToggle">Iniciar exercício</button></div><p class="breath-status" id="breathStatus" aria-live="polite">Quando estiver confortável, inicie a prática.</p></div>
+      <div class="breath-orb-wrap" id="breathOrbWrap" aria-label="Animação que acompanha a respiração"><div class="breath-orb-ring ring-one"></div><div class="breath-orb-ring ring-two"></div><div class="breath-circle" id="breathCircle" role="status" aria-live="polite">Pronto?</div><span class="breath-orb-caption">acompanhe o movimento</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="diario">
+    <div class="section-title"><div><span class="eyebrow">Pequenos momentos</span><h2>Meu diário de gratidão</h2><p>Registre algo simples que trouxe conforto, alegria ou tranquilidade ao seu dia.</p></div></div>
+    <div class="two-col gratitude-layout">
+      <article class="card">
+        <h3>Um momento para guardar</h3>
+        <label for="gratitudeNote">O que foi positivo hoje?</label>
+        <textarea id="gratitudeNote" maxlength="500" placeholder="Pode ser algo pequeno: uma conversa, uma pausa, uma conquista..."></textarea>
+        <button class="btn" id="saveGratitude" type="button">Salvar no meu dispositivo</button>
+        <p class="tiny">Suas anotações ficam somente neste navegador e não são enviadas ao banco de dados.</p>
+      </article>
+      <article class="card">
+        <div class="card-head"><h3>Minhas lembranças</h3><span class="progress-count" id="gratitudeCount">0 registros</span></div>
+        <div id="gratitudeList" class="gratitude-list"><p class="muted">Suas anotações aparecerão aqui.</p></div>
+      </article>
     </div>
   </section>
 
   <section class="section" id="conteudos">
     <div class="section-title"><div><span class="eyebrow">Informação e cuidado</span><h2>Biblioteca de autocuidado</h2><p>Conteúdos educativos para refletir e conhecer hábitos de cuidado.</p></div></div>
-    <div class="content-grid">
+    <div class="content-grid" id="contentGrid">
       <article class="tip-card"><span>💧</span><h3>Cuide das necessidades básicas</h3><p>Hidratação, alimentação regular e descanso são partes importantes do cuidado cotidiano.</p></article>
       <article class="tip-card"><span>🚶</span><h3>Movimente-se respeitando seus limites</h3><p>Uma caminhada leve ou alongamento pode ser uma pausa agradável, se estiver ao seu alcance.</p></article>
       <article class="tip-card"><span>🤝</span><h3>Mantenha vínculos</h3><p>Conversar com alguém de confiança e cultivar relações acolhedoras pode ajudar a enfrentar momentos difíceis.</p></article>
       <article class="tip-card"><span>📵</span><h3>Faça pausas digitais</h3><p>Experimente reservar alguns minutos longe das telas para descansar a atenção.</p></article>
       <article class="tip-card"><span>🧭</span><h3>Reconheça seus limites</h3><p>Você não precisa dar conta de tudo. Dividir tarefas e pedir ajuda também são atitudes de autocuidado.</p></article>
       <article class="tip-card"><span>📝</span><h3>Nomeie o que sente</h3><p>Escrever ou conversar sobre emoções pode ajudar a organizar pensamentos, sem precisar julgá-los.</p></article>
+      <article class="tip-card"><span>🌙</span><h3>Cuide da rotina de sono</h3><p>Quando possível, mantenha horários regulares e crie um momento tranquilo antes de dormir.</p></article>
+      <article class="tip-card"><span>🌼</span><h3>Pratique a autocompaixão</h3><p>Experimente falar consigo com a mesma gentileza que ofereceria a alguém querido.</p></article>
+      <article class="tip-card"><span>🧩</span><h3>Divida tarefas grandes</h3><p>Transformar uma tarefa em passos menores pode deixá-la mais fácil de começar.</p></article>
     </div>
+    <p id="noContent" class="empty-state" hidden>Nenhum conteúdo encontrado. Tente outro termo.</p>
   </section>
 
   <section class="section" id="apoio">
     <div class="section-title"><div><span class="eyebrow">Rede de cuidado</span><h2>Onde buscar apoio</h2><p>Você não precisa enfrentar momentos difíceis sem ajuda.</p></div></div>
     <div class="support-grid">
-      <article class="support-card"><h3>Unidade Básica de Saúde (UBS)</h3><p>Procure a unidade de saúde da sua região para orientação e encaminhamento na rede pública.</p></article>
+      <article class="support-card"><h3>Unidade Básica de Saúde (UBS)</h3><p>Procure a unidade de saúde da sua região para orientação e encaminhamento na rede pública. Também é possível consultar os serviços pelo aplicativo ou site Meu SUS Digital.</p><a href="https://meususdigital.saude.gov.br/" target="_blank" rel="noopener">Acessar Meu SUS Digital ↗</a></article>
       <article class="support-card"><h3>CAPS</h3><p>Os Centros de Atenção Psicossocial integram a rede pública de saúde mental. A UBS pode orientar sobre o serviço de referência.</p></article>
       <article class="support-card"><h3>Centro de Valorização da Vida</h3><strong class="phone">188</strong><p>Apoio emocional gratuito, sigiloso e disponível 24 horas. Site: <a href="https://www.cvv.org.br/" target="_blank" rel="noopener">cvv.org.br</a>.</p></article>
       <article class="support-card"><h3>Urgência e emergência</h3><strong class="phone">192</strong><p>Em situação de urgência médica ou risco imediato à vida, ligue para o SAMU ou procure um pronto atendimento.</p></article>
@@ -119,15 +192,23 @@
         <p class="tiny" id="feedbackStatus" role="status">Os feedbacks enviados serão armazenados no Supabase após configurar o projeto e as credenciais.</p>
       </form>
       <aside class="card feedback-info">
-        <div class="big-emoji">💬</div><h3>O que acontece com sua opinião?</h3>
-        <ul><li>A avaliação é enviada para uma tabela online.</li><li>O sistema registra data e horário automaticamente.</li><li>O nome é opcional; você pode participar anonimamente.</li><li>As avaliações não são exibidas publicamente nesta página.</li></ul>
-        <div class="privacy-box"><strong>Privacidade</strong><p>Não informe diagnósticos, telefones, endereços ou detalhes íntimos. O formulário coleta apenas informações sobre a experiência de uso. O responsável pelo projeto poderá consultar as respostas no painel do Supabase.</p></div>
-        <p class="tiny" id="connectionStatus">Verificando configuração do banco de dados...</p>
+        <div class="feedback-info-heading">
+          <span class="big-emoji" aria-hidden="true">💬</span>
+          <div><span class="eyebrow">Transparência e cuidado</span><h3>O que acontece com sua opinião?</h3><p class="feedback-intro">Sua avaliação ajuda a aprimorar o aplicativo e contribui para a avaliação do projeto.</p></div>
+        </div>
+        <div class="feedback-points">
+          <div class="feedback-point"><span aria-hidden="true">📥</span><strong>Envio seguro</strong><p>A avaliação é enviada para uma tabela online.</p></div>
+          <div class="feedback-point"><span aria-hidden="true">🕒</span><strong>Data e horário</strong><p>O registro recebe automaticamente a data e a hora do envio.</p></div>
+          <div class="feedback-point"><span aria-hidden="true">👤</span><strong>Identificação opcional</strong><p>Você pode informar um nome ou enviar anonimamente.</p></div>
+          <div class="feedback-point"><span aria-hidden="true">🔒</span><strong>Sem exposição pública</strong><p>As avaliações não aparecem publicamente nesta página.</p></div>
+        </div>
+        <div class="privacy-box"><strong>Privacidade em primeiro lugar</strong><p>Não informe diagnósticos, telefones, endereços ou detalhes íntimos. O formulário coleta apenas informações sobre sua experiência de uso. As respostas podem ser consultadas pelo responsável pelo projeto no painel do Supabase.</p></div>
+        <p class="connection-note" id="connectionStatus" role="status">Verificando conexão com o banco de dados...</p>
       </aside>
     </div>
   </section>
 </main>
-<footer>Equilíbrio Mental · Projeto educativo de promoção do autocuidado e conscientização sobre saúde mental.</footer>
+<footer><strong>Equilíbrio Mental</strong><span>Projeto educativo de promoção do autocuidado e conscientização sobre saúde mental.</span><small>Não substitui avaliação, diagnóstico ou acompanhamento profissional.</small></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
