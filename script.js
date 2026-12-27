@@ -233,7 +233,6 @@
   });
   $("mainNav").querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{$("mainNav").classList.remove("open");$("menuToggle").setAttribute("aria-expanded","false");}));
 
-  // O contrato do Supabase permanece inalterado: apenas os campos já existentes são enviados.
   function setupSupabase(){
     const url=window.SUPABASE_URL, key=window.SUPABASE_ANON_KEY;
     if(typeof url==="string"&&url.trim()&&typeof key==="string"&&key.trim()){
